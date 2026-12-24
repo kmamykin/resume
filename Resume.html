@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kliment Mamykin — CTO / VP of Engineering</title>
+  <style>
+    @page {
+      size: letter;
+      margin: 0.44in 0.5in 0.40in 0.5in;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --navy: #0f172a;
+      --accent: #1e3a5f;
+      --accent-soft: #eff6ff;
+      --text: #1f2937;
+      --muted: #4b5563;
+      --border: #cbd5e1;
+      --border-light: #e2e8f0;
+      --bg-tint: #f8fafc;
+    }
+
+    html, body {
+      font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Segoe UI", Arial, sans-serif;
+      color: var(--text);
+      font-size: 8.65pt;
+      line-height: 1.35;
+      background: #ffffff;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .page {
+      width: 100%;
+    }
+
+    .page-break {
+      page-break-before: always;
+      break-before: page;
+    }
+
+    /* Header */
+    .header {
+      border-bottom: 2px solid var(--navy);
+      padding-bottom: 9px;
+      margin-bottom: 12px;
+    }
+
+    .header-name {
+      font-size: 21pt;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--navy);
+      line-height: 1.05;
+    }
+
+    .header-headline {
+      font-size: 10pt;
+      font-weight: 600;
+      color: var(--accent);
+      margin-top: 4px;
+      letter-spacing: 0.01em;
+    }
+
+    .header-contact {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 10px;
+      margin-top: 5px;
+      font-size: 8.3pt;
+      color: var(--muted);
+    }
+
+    .header-contact .sep {
+      color: #94a3b8;
+    }
+
+    /* Page 1 slightly more generous vertical rhythm */
+    .p1-body .role li {
+      margin-bottom: 4.5px;
+      font-size: 8.55pt;
+      line-height: 1.38;
+    }
+
+    .p1-body .role-context {
+      font-size: 8.15pt;
+      margin-bottom: 6px;
+    }
+
+    .role-sublabel {
+      font-size: 7.4pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-top: 7px;
+      margin-bottom: 3.5px;
+    }
+
+    /* Page 2 balanced fit */
+    .p2-body .role {
+      margin-bottom: 7.5px;
+    }
+
+    .p2-body .role li {
+      margin-bottom: 2.4px;
+      line-height: 1.29;
+    }
+
+    .p2-body h2 {
+      margin-top: 9.5px;
+      margin-bottom: 5px;
+    }
+
+    .p2-body h2.first-on-page {
+      margin-top: 0;
+    }
+
+    .p2-body .earlier-item {
+      margin-bottom: 3px;
+      line-height: 1.3;
+    }
+
+    /* Running mini-header on page 2 */
+    .page2-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-bottom: 1.25px solid var(--border);
+      padding-bottom: 4px;
+      margin-bottom: 8px;
+      font-size: 7.8pt;
+      color: var(--muted);
+    }
+
+    .page2-header strong {
+      color: var(--navy);
+      font-size: 8.6pt;
+      letter-spacing: 0.03em;
+    }
+
+    /* Section Headings */
+    h2 {
+      font-size: 8.4pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--navy);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 2px;
+      margin-top: 10px;
+      margin-bottom: 6px;
+    }
+
+    h2.first-on-page {
+      margin-top: 0;
+    }
+
+    /* Summary */
+    .summary {
+      font-size: 8.85pt;
+      line-height: 1.44;
+      color: var(--text);
+      margin-bottom: 12px;
+    }
+
+    /* KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .kpi-card {
+      background: var(--bg-tint);
+      border: 1px solid var(--border-light);
+      border-top: 2.5px solid var(--accent);
+      border-radius: 2px;
+      padding: 8px 9px;
+    }
+
+    .kpi-value {
+      font-size: 11.8pt;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.1;
+    }
+
+    .kpi-label {
+      font-size: 7.3pt;
+      color: var(--muted);
+      margin-top: 3px;
+      line-height: 1.25;
+    }
+
+    /* Competencies Grid */
+    .skills-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 6px;
+    }
+
+    .skills-table td {
+      vertical-align: top;
+      padding: 3.5px 0;
+      font-size: 7.95pt;
+      line-height: 1.35;
+    }
+
+    .skills-table td.skill-cat {
+      width: 128px;
+      font-weight: 700;
+      color: var(--accent);
+      padding-right: 10px;
+      white-space: nowrap;
+    }
+
+    .skills-table td.skill-list {
+      color: var(--text);
+    }
+
+    /* Experience Blocks */
+    .role {
+      margin-bottom: 10px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .role:last-child {
+      margin-bottom: 0;
+    }
+
+    .role-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+    }
+
+    .role-title-line {
+      font-size: 9.4pt;
+      color: var(--navy);
+      line-height: 1.2;
+    }
+
+    .role-company {
+      font-weight: 700;
+    }
+
+    .role-sep {
+      color: #64748b;
+      margin: 0 4px;
+      font-weight: 400;
+    }
+
+    .role-title {
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .role-meta {
+      font-size: 7.9pt;
+      color: var(--muted);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .role-context {
+      font-size: 7.9pt;
+      font-style: italic;
+      color: var(--muted);
+      margin-top: 1.5px;
+      margin-bottom: 4px;
+    }
+
+    .role ul {
+      list-style: none;
+      margin-left: 0;
+    }
+
+    .role li {
+      position: relative;
+      padding-left: 11px;
+      margin-bottom: 3.1px;
+      font-size: 8.3pt;
+      line-height: 1.33;
+      color: var(--text);
+    }
+
+    .role li:last-child {
+      margin-bottom: 0;
+    }
+
+    .role li::before {
+      content: "▪";
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: var(--accent);
+      font-size: 7.2pt;
+    }
+
+    .subrole-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-top: 6px;
+      margin-bottom: 2.5px;
+      font-size: 8.5pt;
+    }
+
+    .subrole-heading .sub-title {
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .subrole-heading .sub-meta {
+      font-size: 7.8pt;
+      color: var(--muted);
+    }
+
+    /* Compact Earlier Career */
+    .earlier-item {
+      margin-bottom: 4px;
+      font-size: 8.2pt;
+      line-height: 1.34;
+      padding-left: 11px;
+      position: relative;
+    }
+
+    .earlier-item::before {
+      content: "▪";
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: var(--accent);
+      font-size: 7.2pt;
+    }
+
+    /* Education */
+    .edu-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 3.5px;
+      font-size: 8.3pt;
+      line-height: 1.32;
+    }
+
+    .edu-item strong {
+      color: var(--navy);
+    }
+
+    .edu-meta {
+      font-size: 7.8pt;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .coursework {
+      font-size: 7.9pt;
+      color: var(--muted);
+      margin-top: 4px;
+      line-height: 1.32;
+    }
+
+    .coursework strong {
+      color: var(--text);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== PAGE 1 ==================== -->
+  <div class="page p1-body">
+    <header class="header">
+      <div class="header-name">KLIMENT MAMYKIN</div>
+      <div class="header-headline">CTO / VP of Engineering &nbsp;|&nbsp; 0-to-1 Builder · Data &amp; AI-Native Platforms · High-Growth Startups</div>
+      <div class="header-contact">
+        <span>New York, NY</span>
+        <span class="sep">·</span>
+        <a href="mailto:kmamyk@gmail.com">kmamyk@gmail.com</a>
+        <span class="sep">·</span>
+        <a href="https://www.linkedin.com/in/kmamyk">linkedin.com/in/kmamyk</a>
+        <span class="sep">·</span>
+        <a href="https://github.com/kmamykin">github.com/kmamykin</a>
+      </div>
+    </header>
+
+    <p class="summary">
+      Hands-on engineering executive (former <strong>Co-founder &amp; CTO</strong>, <strong>VP of Engineering</strong>, and <strong>Director of Data Engineering</strong>) with a track record of scaling post-funding startups and modernizing enterprise platforms across B2B SaaS, energy tech, and e-commerce. Currently leading a <strong>12-engineer team within a 40-person engineering organization at Amperon</strong>—a post-Series B, SOC 2–certified, AI-powered energy forecasting platform built for utilities, power traders, energy retailers, and asset operators.
+    </p>
+
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-value">6 → 12</div>
+        <div class="kpi-label">Engineers scaled post-Series B (within 40-person eng org)</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-value">1.4M → ~12</div>
+        <div class="kpi-label">Lines of monolith decoupled into independent services</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-value">0 Downtime</div>
+        <div class="kpi-label">1-yr, 6-person GCP-to-Azure cloud migration</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-value">16 Engineers</div>
+        <div class="kpi-label">Global org led at BRANDED (EU 60% · US 20% · Asia 20%)</div>
+      </div>
+    </div>
+
+    <h2>Core Competencies &amp; Tech Stack</h2>
+    <table class="skills-table">
+      <tr>
+        <td class="skill-cat">Leadership &amp; Execution</td>
+        <td class="skill-list">CTO / VP of Engineering · 0-to-1 Product Building · Post-Funding Scaling · Distributed / Global Teams · Org Design · Hiring &amp; Leveling · QBRs &amp; Roadmaps · On-Call &amp; Reliability · DORA Metrics · Developer Experience (DevEx) · Developer Productivity</td>
+      </tr>
+      <tr>
+        <td class="skill-cat">AI &amp; Agentic Engineering</td>
+        <td class="skill-list">AI Agents · Agentic AI · Agentic Workflows · Model Context Protocol (MCP) · AI Engineering · AI-Assisted Software Development · Anthropic Claude · Claude Code · Generative AI · Large Language Models (LLM) · AI Infrastructure · AI Platform Engineering</td>
+      </tr>
+      <tr>
+        <td class="skill-cat">Cloud &amp; Data Platforms</td>
+        <td class="skill-list">Azure · GCP · AWS · Kubernetes (EKS) · Docker · Helm · GitOps · Argo Workflows · Terraform · CI/CD · Multi-Cloud Migration · Disaster Recovery · Microservices · Systems Architecture · Snowflake · ClickHouse · BigQuery · Redshift · dbt · Airflow · Dataflow · Fivetran · Airbyte · Data Observability · EDI Ingestion · Customer Data Sharing</td>
+      </tr>
+      <tr>
+        <td class="skill-cat">Security &amp; Languages</td>
+        <td class="skill-list">SOC 2 · AI Security · AI Governance · Entra ID / Workload Identity · Access Control / RBAC · HIPAA · PII Encryption · Python · JavaScript · Node.js · React · GraphQL · Ruby on Rails · Java · C++ · SQL</td>
+      </tr>
+    </table>
+
+    <h2>Experience</h2>
+
+    <section class="role">
+      <div class="role-header">
+        <div class="role-title-line">
+          <span class="role-company">Amperon</span>
+          <span class="role-sep">—</span>
+          <span class="role-title">Director of Data Engineering</span>
+        </div>
+        <div class="role-meta">Oct 2022 – Present &nbsp;|&nbsp; New York, NY</div>
+      </div>
+      <div class="role-context">
+        Post-Series B, SOC 2–certified AI-powered energy forecasting platform · Player-coach leading 12 engineers within a 40-person engineering organization.
+      </div>
+      <div class="role-sublabel">Leadership &amp; Operations</div>
+      <ul>
+        <li><strong>Team Scaling &amp; People Management:</strong> Scaled the engineering team from <strong>6 to 12</strong> following Series B funding, owning full-lifecycle people management (hiring, onboarding, leveling, coaching, and performance management).</li>
+        <li><strong>Org Design:</strong> Restructured the team alongside the broader <strong>40-person engineering organization</strong> into product-aligned squads.</li>
+        <li><strong>Strategy &amp; Execution:</strong> Owned QBR metrics and presentations, technical roadmaps, and internal tech talks.</li>
+        <li><strong>Reliability &amp; On-Call Operations:</strong> Designed and managed on-call operations and reliability practices for complex production data pipelines.</li>
+      </ul>
+      <div class="role-sublabel">Hands-On Architecture &amp; Delivery</div>
+      <ul>
+        <li><strong>GCP-to-Azure Cloud Migration:</strong> Led a <strong>6-person, 1-year, zero-downtime gradual migration</strong> of application services, batch jobs, workload identity, and disaster recovery infrastructure from GCP to Azure.</li>
+        <li><strong>Monolith-to-Services &amp; GitOps:</strong> Architected standards (CI/CD, auth, observability) to break a <strong>1.4M-line monolith into ~12 independently owned services</strong>. Designed a GitOps deployment model (pinned per-cluster branches, reference service, shared Helm constructs), migrated multiple services onto it, and built isolated Argo Workflows running in each project's namespace with no monolith dependency.</li>
+        <li><strong>AI Platform &amp; Secure Access:</strong> Built an Entra ID authentication library, a database access gateway for engineers and AI agents, and an internal knowledge base gateway/MCP server connected to Claude.ai. Created Claude Code tooling including a bug-fixer agent and Bugsnag triage and Jira skills.</li>
+        <li><strong>Snowflake Data Sharing &amp; Energy Pipelines:</strong> Built customer data-sharing pipelines using Snowflake and dbt with reader-account access control. Re-architected ERCOT scrapers around a shared data-products layer, built encrypted EDI retailer ingestion pipelines, and onboarded ~15 utilities and retailers across ERCOT, PJM, NYISO, MISO, CAISO, and SPP.</li>
+        <li><strong>Observability-as-Code &amp; Engineering Metrics:</strong> Built an alerts- and dashboards-as-code CLI to diff and apply changes, migrating <strong>~250 alerting policies</strong> classified by team and area. Built internal engineering metrics tracking DORA, alert coverage, and code written with Claude Code.</li>
+      </ul>
+    </section>
+  </div>
+
+  <!-- ==================== PAGE 2 ==================== -->
+  <div class="page page-break p2-body">
+    <div class="page2-header">
+      <strong>KLIMENT MAMYKIN</strong>
+      <span>CTO / VP of Engineering &nbsp;·&nbsp; kmamyk@gmail.com &nbsp;·&nbsp; linkedin.com/in/kmamyk &nbsp;·&nbsp; github.com/kmamykin</span>
+    </div>
+
+    <h2 class="first-on-page">Experience (Continued)</h2>
+
+    <section class="role">
+      <div class="role-header">
+        <div class="role-title-line">
+          <span class="role-company">BRANDED</span>
+          <span class="role-sep">—</span>
+          <span class="role-title">VP of Engineering</span>
+        </div>
+        <div class="role-meta">Sep 2021 – Aug 2022 &nbsp;|&nbsp; New York, NY</div>
+      </div>
+      <div class="role-context">
+        Amazon brand aggregator (30+ brand portfolio, Top 20 Amazon Seller) · Led a 16-person global data &amp; engineering org (Europe 60%, US 20%, Asia 20%).
+      </div>
+      <ul>
+        <li><strong>Modern Data Stack &amp; Scaling:</strong> Upskilled a team of analysts on dbt, Fivetran, Airbyte, BigQuery, Airflow, GCP, and software engineering best practices—scaling management to ~500 dbt models across finance, sales, advertising, and supply chain domains with multiple daily production deployments.</li>
+        <li><strong>Marketplace Data Operations:</strong> Built Airflow and Dataflow pipelines ingesting Amazon SP-API, Amazon Advertising API, Rainforest API, JungleScout API, and Helium10, implementing data observability, testing, and alerting to minimize MTTR.</li>
+        <li><strong>E-Commerce Platform Consolidation:</strong> Delivered a reusable, modular framework consolidating 20+ Shopify storefronts—simplifying maintenance, campaign launches, and feature rollouts while establishing version control, code review, and deployment workflows.</li>
+        <li><strong>ML Revenue Impact:</strong> Deployed an Amazon PPC advertising spend optimization model that improved organic sales rank while saving millions in ad costs.</li>
+      </ul>
+    </section>
+
+    <section class="role">
+      <div class="role-header">
+        <div class="role-title-line">
+          <span class="role-company">Gartner</span>
+          <span class="role-sep">—</span>
+          <span class="role-title">VP of Data Engineering</span>
+        </div>
+        <div class="role-meta">Aug 2018 – Sep 2021 &nbsp;|&nbsp; Greater New York City Area</div>
+      </div>
+      <div class="role-context">
+        Led front-end, back-end, and data engineers powering Gartner's Digital Performance Benchmarking research. Set technical vision, oversaw hiring, mentoring, career growth, performance management, and agile engineering practices.
+      </div>
+      <ul>
+        <li><strong>Benchmarking Automation:</strong> Automated Digital IQ dataset production, consolidating data from 12 sources to replace a manual, Excel-heavy process. Delivered a manual data collection workflow application integrating Jira and operational metrics to improve throughput and data quality.</li>
+        <li><strong>Cloud Data Warehouse &amp; Data Lake:</strong> Migrated the data warehouse from Redshift to Snowflake to scale across transformation, data science, and reporting workloads. Migrated ingested data storage from Postgres to an S3 data lake for scalability and lifecycle management.</li>
+        <li><strong>Modern Transformation &amp; Kubernetes:</strong> Introduced dbt as the primary tool for managing complex data transformations with source control, testing, and CI/CD. Rolled out a Kubernetes cluster (EKS) to unify operations across jobs, applications, and CI/CD.</li>
+        <li><strong>Hands-On Architecture &amp; Rigor:</strong> Elevated engineering discipline across database version control, unit testing, multi-environment deployments, and code quality tooling. Stayed hands-on in architecture, code reviews, and debugging—re-engineering the pipeline for a multi-TB dataset end-to-end.</li>
+      </ul>
+    </section>
+
+    <section class="role">
+      <div class="role-header">
+        <div class="role-title-line">
+          <span class="role-company">EventHero</span>
+          <span class="role-sep">—</span>
+          <span class="role-title">Co-founder &amp; CTO</span>
+        </div>
+        <div class="role-meta">Mar 2012 – Jun 2018 &nbsp;|&nbsp; New York, NY</div>
+      </div>
+      <div class="role-context">
+        0-to-1 real-time, on-site event management SaaS integrating with existing registration systems.
+      </div>
+      <ul>
+        <li>Architected and shipped the web application and two cross-platform mobile apps enabling event organizers to manage events on-site and exhibitors to capture leads <em>(Ruby on Rails, MongoDB)</em>.</li>
+      </ul>
+    </section>
+
+    <section class="role" style="margin-bottom: 0;">
+      <div class="role-header">
+        <div class="role-title-line">
+          <span class="role-company">Independent Software Consulting &amp; Tanooki Labs</span>
+        </div>
+        <div class="role-meta">Nov 2013 – Aug 2018 &nbsp;|&nbsp; New York, NY</div>
+      </div>
+
+      <div class="subrole-heading">
+        <span class="sub-title">Independent Software Consultant — Full-Stack JavaScript &amp; Cloud</span>
+        <span class="sub-meta">Oct 2015 – Aug 2018</span>
+      </div>
+      <ul>
+        <li><strong>Bloomberg KYC Entity Exchange:</strong> Senior full-stack engineer (React, Node.js) on a large agile team; built CI/CD pipeline (Docker, Jenkins, OpenStack, Terraform) and wrote a library converting proprietary service protocol schemas to GraphQL.</li>
+        <li><strong>Retail Store Management SaaS:</strong> Architected a modular React/Redux store-locator and store-pages front end enabling rapid white-label assembly and skinning, solving styling flexibility, internationalization, and SEO (live deployment: Saks Fifth Avenue).</li>
+        <li><strong>Junction.com Customer Dashboard &amp; IoT API:</strong> Built a React SPA deployed on AWS (CloudFront/S3), a Node.js Express API provisioning session data and updates for IoT devices, and an internal Slack bot automating operational workflows.</li>
+      </ul>
+
+      <div class="subrole-heading" style="margin-top: 8px;">
+        <span class="sub-title">Tanooki Labs — Consultant (Ruby on Rails)</span>
+        <span class="sub-meta">Nov 2013 – Nov 2015</span>
+      </div>
+      <ul>
+        <li><strong>Everplans:</strong> Implemented HIPAA-compliant security and PII encryption; executed incremental data migration to v2 of the product.</li>
+        <li><strong>Additional Engagements:</strong> Custom CMS for DigitalOcean Community; responsive store-associate web app for Brickwork Software; pricing engine for Buster.com; backend API for Trovio (iOS) integrating Factiva / Dow Jones news feeds.</li>
+      </ul>
+    </section>
+
+    <h2>Earlier Career (1998 – 2012)</h2>
+    <div class="earlier-item">
+      <strong>Nexidia</strong> — <em>Principal Software Engineer</em> (2007 – 2012 · Atlanta, GA): Led a 5-engineer SEIT team and a 2-engineer integration-test team across two major releases of the flagship speech analytics platform. Built real-time Java call-center audio monitoring (Avaya/Cisco APIs) and automated SWIG bindings exposing the C/C++ API to Java and .NET.
+    </div>
+    <div class="earlier-item">
+      <strong>GroupM</strong> — <em>Software Architect</em> (2001 – 2007 · New York, NY): Grew a new IT department's enterprise application portfolio end-to-end and managed an offshore engineering team in India.
+    </div>
+    <div class="earlier-item">
+      <strong>Sapient</strong> — <em>Senior Software Engineer</em> (1998 – 2001): Software development consulting across enterprise client engagements.
+    </div>
+
+    <h2>Education &amp; Coursework</h2>
+    <div class="edu-item">
+      <span><strong>Columbia University in the City of New York</strong> — Certificate, Data Science</span>
+      <span class="edu-meta">2017 – 2019</span>
+    </div>
+    <div class="edu-item">
+      <span><strong>Admiral Makarov National University of Shipbuilding</strong> — B.S., Computer Science and Automated Systems</span>
+      <span class="edu-meta"></span>
+    </div>
+    <div class="coursework">
+      <strong>DeepLearning.AI:</strong> Neural Networks &amp; Deep Learning · Improving Deep Neural Networks · Structuring ML Projects
+    </div>
+  </div>
+
+</body>
+</html>
