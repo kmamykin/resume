@@ -37,6 +37,23 @@ My interests are in software architectures, machine/deep learning methods, algor
 October 2022 – Present (4 years 3 months)  
 New York, New York, United States
 
+Player-coach at Director scale — pairing strategic people leadership for a 12-engineer org with deep hands-on architecture and shipping.
+
+Leadership highlights:
+
+- **Team Management:** Led rapid team scaling following a funding round, managing a team of 12 engineers and owning hiring, onboarding, performance reviews, and terminations.
+- **Org Design:** Restructured the team alongside the broader engineering organization into product-aligned teams.
+- **Strategy & Execution:** Owned QBR metrics and presentations, technical roadmaps, and internal tech talks.
+
+Hands-on technical highlights:
+
+- **GCP-to-Azure Cloud Migration:** Migrated application services, jobs, workload identity, and disaster recovery infrastructure from GCP to Azure.
+- **Monolith-to-Services Decoupling:** Re-architected and established practices for extracting major functional areas into separately owned and operated independent services, including CI/CD, auth, and observability guidelines. Designed a GitOps deployment model (pinned per-cluster branches, reference service, shared Helm constructs), migrated multiple services onto it, and built isolated Argo Workflows running in each project's own namespace with no monolith dependency.
+- **AI Platform & Secure Access:** Built an Entra ID authentication library, a database access gateway for engineers and AI agents, and an internal knowledge base gateway/MCP server connected to Claude.ai. Created Claude Code tooling including a bug-fixer agent and Bugsnag triage, Jira, and GCP monitoring skills.
+- **Data Sharing to Customers with Snowflake:** Built the customer data-sharing pipeline using dbt, including access control for customer reader accounts.
+- **Energy Market Data Pipelines:** Re-architected ERCOT scrapers around a shared data-products layer, built EDI ingestion pipelines (including encrypted retailer feeds), and handled onboarding for ~15 utilities and retailers across ERCOT, PJM, NYISO, MISO, CAISO, and SPP.
+- **Observability-as-Code & Engineering Metrics:** Built an alerts- and dashboards-as-code CLI to diff and apply changes, migrated all existing policies, and classified every alert policy by team and area. Built internal engineering metrics tracking DORA, alert coverage, and code written with Claude Code.
+
 ### BRANDED
 **VP of Engineering**  
 August 2021 – August 2022 (1 year 1 month)  
